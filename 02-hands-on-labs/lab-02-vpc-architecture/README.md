@@ -66,6 +66,17 @@ In the Default VPC, **every subnet is public** (`0.0.0.0/0 -> IGW` and auto-assi
 | **State** | **Stateful** (return traffic auto-allowed) | **Stateless** (must allow inbound & outbound) |
 | **Rules** | Allow rules only | Allow & Deny rules (evaluated by rule number) |
 
+### E. Key Networking Concepts (WAF, IGW, CIDR & IP Ranges)
+- **AWS WAF (Layer 7 Firewall):** Inspects HTTP/HTTPS traffic (URLs, headers, body) to block SQLi, XSS, malicious bots, and DDoS floods before requests hit the ALB.
+- **Internet Gateway (IGW):** Horizontally scaled VPC edge router that provides internet routing (`0.0.0.0/0 -> igw`) and **1-to-1 NAT** between Public/Elastic IPs and Private VPC IPs.
+- **CIDR Sizing & AWS Reserved IPs (`2^(32 - prefix)`):**
+  - `/32` = **1 IP** (used in Security Group rules/host routes, not subnets).
+  - `/28` = **16 IPs (11 usable)** — smallest AWS subnet.
+  - `/24` = **256 IPs (251 usable)** — common production subnet.
+  - `/16` = **65,536 IPs** — largest AWS VPC/subnet.
+  - **AWS reserves 5 IPs per subnet** (`.0` network, `.1` VPC router, `.2` Amazon DNS, `.3` future use, `.255` broadcast).
+- **Why `10.0.0.0/16` instead of `192.168.x.x`?** AWS supports `192.168.0.0/16`, `172.16.0.0/12`, and `10.0.0.0/8`, but production VPCs usually avoid `192.168.x.x` so they don't overlap with home/office LANs or Site-to-Site VPNs.
+
 ---
 
 ## 4. Regenerate the Diagram

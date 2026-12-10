@@ -13,38 +13,36 @@ with Diagram(
     filename="vpc_multi_az_architecture",
     outformat="png",
     show=False,
-    direction="TB",
+    direction="LR",
 ):
-    users = Users("Internet Users")
-    waf = WAF("AWS WAF")
+    users = Users("Internet Users\n(HTTPS 443)")
+    waf = WAF("AWS WAF\n(L7: SQLi, XSS, Bots)")
 
-    with Cluster("AWS Cloud (ap-south-1) — VPC 10.0.0.0/16"):
-        igw = InternetGateway("Internet Gateway (IGW)")
-        s3_endpoint = VPC("S3 Gateway Endpoint")
-        s3 = S3("Amazon S3\n(Private Backbone)")
+    with Cluster("AWS Cloud (ap-south-1) — VPC 10.0.0.0/16 (65,536 IPs | Avoids 192.168.x.x VPN overlap)"):
+        igw = InternetGateway("Internet Gateway (IGW)\n1-to-1 NAT + Public Route")
 
-        with Cluster("Public Tier — Route: 0.0.0.0/0 -> IGW"):
-            alb = ALB("Application Load Balancer\n(Multi-AZ)")
+        with Cluster("Public Tier — /24 = 251 usable IPs (5 AWS reserved)"):
+            alb = ALB("Application Load Balancer\n(Multi-AZ L7)")
+            nat_a = NATGateway("NAT GW A\n(ap-south-1a)\n10.0.1.0/24")
+            nat_b = NATGateway("NAT GW B\n(ap-south-1b)\n10.0.2.0/24")
 
         with Cluster("Availability Zone A (ap-south-1a)"):
-            with Cluster("Public Subnet A (10.0.1.0/24)"):
-                nat_a = NATGateway("NAT Gateway A")
-            with Cluster("Private App Subnet A (10.0.11.0/24)"):
+            with Cluster("Private App Subnet A\n10.0.11.0/24 (251 usable)"):
                 app_a = EC2("App Server A\n(No Public IP)")
-            with Cluster("Private DB Subnet A (10.0.21.0/24)"):
+            with Cluster("Private DB Subnet A\n10.0.21.0/24 (Isolated)"):
                 db_primary = RDS("RDS Primary")
 
         with Cluster("Availability Zone B (ap-south-1b)"):
-            with Cluster("Public Subnet B (10.0.2.0/24)"):
-                nat_b = NATGateway("NAT Gateway B")
-            with Cluster("Private App Subnet B (10.0.12.0/24)"):
+            with Cluster("Private App Subnet B\n10.0.12.0/24 (251 usable)"):
                 app_b = EC2("App Server B\n(No Public IP)")
-            with Cluster("Private DB Subnet B (10.0.22.0/24)"):
+            with Cluster("Private DB Subnet B\n10.0.22.0/24 (Isolated)"):
                 db_standby = RDS("RDS Standby\n(Sync Replication)")
 
         rt_private = RouteTable("Private Route Table\n0.0.0.0/0 -> NAT GW\nS3 -> Gateway Endpoint")
+        s3_endpoint = VPC("S3 Gateway Endpoint\n(Free, Private Backbone)")
+        s3 = S3("Amazon S3")
 
-    users >> Edge(label="HTTPS (443)") >> waf >> igw >> alb
+    users >> Edge(label="HTTPS") >> waf >> igw >> alb
     alb >> Edge(label="Target Group") >> app_a
     alb >> Edge(label="Target Group") >> app_b
 
