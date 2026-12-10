@@ -24,3 +24,4 @@ Welcome to my AWS learning, hands-on practice, and resume-ready cloud projects r
 | 4 | [Lab 01: Read-Only AWS Account & IAM Security Audit](02-hands-on-labs/lab-01-iam-security-audit.md) | IAM & Security | Completed |
 | 5 | [Architecture Diagramming & System Design Resources](01-learning-notes/architecture-diagram-tools.md) | Architecture | Completed |
 | 6 | [Lab 02: AWS VPC & Multi-AZ Network Architecture](02-hands-on-labs/lab-02-vpc-architecture/README.md) | VPC & System Design | Completed |
+| 7 | [Lab 03: Scalable Compute — ALB, ASG & Bastion-Free SSM](02-hands-on-labs/lab-03-alb-asg-ssm/README.md) | Compute & Security | Completed |
