@@ -1,0 +1,21 @@
+# AWS & AI-Powered Cloud Engineering Portfolio
+
+Welcome to my AWS learning, hands-on practice, and resume-ready cloud projects repository.
+
+## Structure
+
+- `01-learning-notes/` — Core AWS concepts, architecture notes, and AI-assisted study guides
+- `02-hands-on-labs/` — Practical labs (IAM, VPC, EC2, S3, Lambda, CloudWatch, etc.)
+- `03-projects/` — End-to-end resume projects combining AWS, Infrastructure as Code (Terraform), CI/CD, and AI
+
+## Goals
+
+1. Build strong hands-on AWS & DevOps fundamentals.
+2. Leverage AI tools (AI coding assistants, Amazon Bedrock / LLM APIs, AI-driven automation & documentation) across workflows.
+3. Maintain clean, well-documented proof of work on GitHub (`arun641`).
+
+## Progress Tracker
+
+| # | Topic / Project | Area | Status |
+|---|-----------------|------|--------|
+| 1 | Workspace & GitHub Setup | Foundation | In Progress |

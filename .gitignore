@@ -1,0 +1,21 @@
+# Secrets & Credentials
+.env
+*.pem
+*.key
+*.tfvars
+!terraform.tfvars.example
+.aws/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Python / Node / OS
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
