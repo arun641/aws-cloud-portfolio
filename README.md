@@ -21,3 +21,4 @@ Welcome to my AWS learning, hands-on practice, and resume-ready cloud projects r
 | 1 | Workspace & GitHub Setup | Foundation | Completed |
 | 2 | [Git & GitHub Basics](01-learning-notes/git-basics.md) | Foundation | Completed |
 | 3 | [Linux, Git & AWS CLI Session Notes](01-learning-notes/linux-and-git-session-notes.md) | Foundation | Completed |
+| 4 | [Lab 01: Read-Only AWS Account & IAM Security Audit](02-hands-on-labs/lab-01-iam-security-audit.md) | IAM & Security | Completed |
