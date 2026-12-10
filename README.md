@@ -18,4 +18,5 @@ Welcome to my AWS learning, hands-on practice, and resume-ready cloud projects r
 
 | # | Topic / Project | Area | Status |
 |---|-----------------|------|--------|
-| 1 | Workspace & GitHub Setup | Foundation | In Progress |
+| 1 | Workspace & GitHub Setup | Foundation | Completed |
+| 2 | [Git & GitHub Basics](01-learning-notes/git-basics.md) | Foundation | Completed |
